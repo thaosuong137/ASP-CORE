@@ -14,7 +14,8 @@ CineStore là website bán phim được xây dựng bằng ASP.NET Core MVC, h�
 
 Dự án được thực hiện nhằm vận dụng kiến thức về phát triển ứng dụng web, xây dựng mô hình MVC, kết nối cơ sở dữ liệu, quản lý người dùng và triển khai ứng dụng trên môi trường hosting thực tế.
 
-**Website trực tuyến:** https://uehptudw31241023887.somee.com
+**Website trực tuyến:** 
+http://uehptudw31241023887.somee.com hoặc http://www.uehptudw31241023887.somee.com
 
 ## 3. Công nghệ sử dụng
 
