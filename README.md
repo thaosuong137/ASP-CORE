@@ -1,5 +1,4 @@
 # CINESTORE – WEBSITE BÁN PHIM ASP.NET CORE MVC
-
 ## 1. Thông tin sinh viên
 
 - **Họ và tên:** Đặng Thị Thảo Sương
