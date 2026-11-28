@@ -1,0 +1,157 @@
+
+@model IEnumerable<_31241023887_DangThiThaoSuong.Models.Movie>
+
+@{
+    ViewData["Title"] = "CINE STORE";
+}
+
+<!-- Banner giới thiệu -->
+<section class="cine-hero">
+    <div class="hero-content">
+        <span class="hero-label">THE WORLD OF CINEMA</span>
+
+        <h1>CINE<span>STORE</span></h1>
+
+        <p class="hero-subtitle">
+            Mỗi bộ phim, một thế giới mới.
+        </p>
+
+        <p class="hero-description">
+            Khám phá những bộ phim hấp dẫn, đắm chìm trong
+            những câu chuyện đặc sắc và tận hưởng thế giới điện ảnh.
+        </p>
+
+        <a href="#movie-list" class="btn btn-primary">
+            Khám phá ngay →
+        </a>
+    </div>
+
+    <div class="hero-decoration">CINEMA</div>
+</section>
+
+<!-- Khu vực danh sách phim -->
+<section id="movie-list" class="movie-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">MOVIE COLLECTION</span>
+            <h2>Khám phá phim</h2>
+            <p class="text-muted">
+                Lựa chọn bộ phim yêu thích của bạn
+            </p>
+        </div>
+
+        <div class="admin-actions">
+            <a asp-action="Create" class="btn btn-success">
+                + Thêm phim
+            </a>
+
+            <a asp-controller="Genres"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                Quản lý thể loại
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="card movie-card h-100">
+
+                    <!-- Hình ảnh phim -->
+                    <div class="movie-poster">
+
+                        <img src="@(string.IsNullOrEmpty(item.PicturePath)
+                            ? "/images/no-image.jpg"
+                            : item.PicturePath)"
+                             class="card-img-top"
+                             alt="@item.Title"
+                             loading="lazy" />
+
+                        <span class="movie-rating">
+                            ★ @item.Rated.ToString("0.0")/5
+                        </span>
+
+                        <span class="movie-genre">
+                            @(item.GenreObj?.Name ?? "Chưa phân loại")
+                        </span>
+
+                    </div>
+
+                    <!-- Thông tin phim -->
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @item.Title
+                        </h5>
+
+                        <p class="movie-release">
+                            Khởi chiếu:
+                            @item.ReleaseDate.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <p class="card-text movie-summary">
+                            @item.Summary
+                        </p>
+
+                        <div class="movie-purchase">
+
+                            <span class="movie-price">
+                                @item.Price.ToString("N0") đ
+                            </span>
+
+                            <a asp-action="AddToCart"
+                               asp-route-id="@item.ID"
+                               class="btn btn-primary">
+                                Mua ngay
+                            </a>
+
+                        </div>
+
+                        <!-- Các chức năng quản lý -->
+                        <div class="movie-actions">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.ID">
+                                Xem chi tiết
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.ID">
+                                Sửa
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.ID"
+                               class="delete-link">
+                                Xóa
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-movies">
+            <h4>Chưa có phim nào</h4>
+            <p>Hãy thêm phim mới vào bộ sưu tập.</p>
+
+            <a asp-action="Create" class="btn btn-primary">
+                Thêm phim
+            </a>
+        </div>
+    }
+
+</section>

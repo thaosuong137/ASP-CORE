@@ -1,0 +1,25 @@
+# Sensitive configuration
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+# Build output
+bin/
+obj/
+
+# Publish output
+publish/
+Publish_Somee/
+CineStore_Publish/
+*.zip
+
+# IDE and local environment
+.vs/
+.vscode/
+*.user
+*.suo
+.env
+
+# Temporary files
+*.tmp
+*.log
